@@ -27,6 +27,8 @@ export { RoofSegmentNode, RoofType } from './nodes/roof-segment'
 export { ScanNode } from './nodes/scan'
 // Nodes
 export { SiteNode, type GeoLocation } from './nodes/site'
+export { FieldSegmentNode, RackingType, ModuleOrientation } from './nodes/field-segment'
+export type { RackingType as RackingTypeValue, ModuleOrientation as ModuleOrientationValue } from './nodes/field-segment'
 export { SlabNode } from './nodes/slab'
 export { WallNode } from './nodes/wall'
 export { WindowNode } from './nodes/window'

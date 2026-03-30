@@ -12,6 +12,7 @@ import { SiteBoundaryEditor } from './site/site-boundary-editor'
 import { SlabBoundaryEditor } from './slab/slab-boundary-editor'
 import { SlabHoleEditor } from './slab/slab-hole-editor'
 import { SlabTool } from './slab/slab-tool'
+import { FieldSegmentTool } from './field-segment/field-segment-tool'
 import { WallTool } from './wall/wall-tool'
 import { WindowTool } from './window/window-tool'
 import { ZoneBoundaryEditor } from './zone/zone-boundary-editor'
@@ -20,6 +21,9 @@ import { ZoneTool } from './zone/zone-tool'
 const tools: Record<Phase, Partial<Record<Tool, React.FC>>> = {
   site: {
     'property-line': SiteBoundaryEditor,
+  },
+  solar: {
+    'field-segment': FieldSegmentTool,
   },
   structure: {
     wall: WallTool,

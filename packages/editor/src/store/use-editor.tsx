@@ -16,7 +16,7 @@ import { useViewer } from '@pascal-app/viewer'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-export type Phase = 'site' | 'structure' | 'furnish'
+export type Phase = 'site' | 'structure' | 'furnish' | 'solar'
 
 export type Mode = 'select' | 'edit' | 'delete' | 'build'
 
@@ -41,6 +41,9 @@ export type FurnishTool = 'item'
 // Site mode tools
 export type SiteTool = 'property-line'
 
+// Solar mode tools
+export type SolarTool = 'field-segment'
+
 // Catalog categories for furnish mode items
 export type CatalogCategory =
   | 'furniture'
@@ -54,7 +57,7 @@ export type CatalogCategory =
 export type StructureLayer = 'zones' | 'elements'
 
 // Combined tool type
-export type Tool = SiteTool | StructureTool | FurnishTool
+export type Tool = SiteTool | StructureTool | FurnishTool | SolarTool
 
 type EditorState = {
   phase: Phase
@@ -117,6 +120,9 @@ function normalizeModeForPhase(phase: Phase, mode: Mode | undefined): Mode {
   if (phase === 'site') {
     return mode === 'edit' ? 'edit' : 'select'
   }
+  if (phase === 'solar') {
+    return mode === 'build' || mode === 'delete' ? mode : 'select'
+  }
 
   return mode === 'build' || mode === 'delete' ? mode : 'select'
 }
@@ -124,7 +130,12 @@ function normalizeModeForPhase(phase: Phase, mode: Mode | undefined): Mode {
 export function normalizePersistedEditorUiState(
   state: Partial<PersistedEditorUiState> | null | undefined,
 ): PersistedEditorUiState {
-  const phase = state?.phase === 'structure' || state?.phase === 'furnish' ? state.phase : 'site'
+  const phase =
+    state?.phase === 'structure' ||
+    state?.phase === 'furnish' ||
+    state?.phase === 'solar'
+      ? state.phase
+      : 'site'
   const mode = normalizeModeForPhase(phase, state?.mode)
   const isFloorplanOpen = Boolean(state?.isFloorplanOpen)
 
@@ -133,6 +144,17 @@ export function normalizePersistedEditorUiState(
       ...DEFAULT_PERSISTED_EDITOR_UI_STATE,
       phase,
       mode,
+      isFloorplanOpen,
+    }
+  }
+
+  if (phase === 'solar') {
+    return {
+      phase,
+      mode,
+      tool: mode === 'build' ? 'field-segment' : null,
+      structureLayer: 'elements',
+      catalogCategory: null,
       isFloorplanOpen,
     }
   }
@@ -220,6 +242,8 @@ const useEditor = create<EditorState>()(
             set({ tool: 'wall', catalogCategory: null })
           } else if (phase === 'furnish') {
             set({ tool: 'item', catalogCategory: 'furniture' })
+          } else if (phase === 'solar') {
+            set({ tool: 'field-segment', catalogCategory: null })
           }
         } else {
           // Reset to select mode and clear tool/catalog when switching phases
@@ -265,7 +289,6 @@ const useEditor = create<EditorState>()(
 
         switch (phase) {
           case 'site':
-            // In Site mode, we zoom out and deselect specific levels/buildings
             viewer.resetSelection()
             break
 
@@ -275,8 +298,11 @@ const useEditor = create<EditorState>()(
 
           case 'furnish':
             selectBuildingAndLevel0()
-            // Furnish mode only supports elements layer, not zones
             set({ structureLayer: 'elements' })
+            break
+
+          case 'solar':
+            selectBuildingAndLevel0()
             break
         }
       },
@@ -295,6 +321,8 @@ const useEditor = create<EditorState>()(
               set({ tool: 'wall' })
             } else if (phase === 'furnish') {
               set({ tool: 'item', catalogCategory: 'furniture' })
+            } else if (phase === 'solar') {
+              set({ tool: 'field-segment' })
             }
           }
         }

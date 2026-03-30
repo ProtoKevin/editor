@@ -9,6 +9,7 @@ import { ItemCatalog } from '../item-catalog/item-catalog'
 import { CameraActions } from './camera-actions'
 import { ControlModes } from './control-modes'
 import { FurnishTools } from './furnish-tools'
+import { SolarTools } from './solar-tools'
 import { StructureTools } from './structure-tools'
 import { ViewToggles } from './view-toggles'
 
@@ -99,6 +100,23 @@ export function ActionMenu({ className }: { className?: string }) {
             >
               <div className="mx-auto w-max">
                 <FurnishTools />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Solar Tools Row */}
+        <AnimatePresence>
+          {phase === 'solar' && mode === 'build' && (
+            <motion.div
+              animate={{ opacity: 1, maxHeight: 80, paddingTop: 8, paddingBottom: 8, borderBottomWidth: 1 }}
+              className={cn('max-h-20 overflow-hidden border-border border-b px-2 py-2')}
+              exit={{ opacity: 0, maxHeight: 0, paddingTop: 0, paddingBottom: 0, borderBottomWidth: 0 }}
+              initial={{ opacity: 0, maxHeight: 0, paddingTop: 0, paddingBottom: 0, borderBottomWidth: 0 }}
+              transition={transition}
+            >
+              <div className="w-max">
+                <SolarTools />
               </div>
             </motion.div>
           )}

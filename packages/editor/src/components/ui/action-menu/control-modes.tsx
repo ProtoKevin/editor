@@ -73,6 +73,7 @@ const modesByPhase: Record<Phase, Mode[]> = {
   site: ['select', 'edit'],
   structure: ['select', 'delete', 'build'],
   furnish: ['select', 'delete', 'build'],
+  solar: ['select', 'delete', 'build'],
 }
 
 export function ControlModes() {

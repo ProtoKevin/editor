@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useViewer } from '@pascal-app/viewer'
-import { Diamond, Map } from 'lucide-react'
+import { Diamond, Map, Sun } from 'lucide-react'
 import { cn } from '../../../lib/utils'
 import useEditor from '../../../store/use-editor'
 import { ActionButton } from './action-button'
@@ -63,6 +63,13 @@ export function ViewToggles() {
   const toggleFloorplanOpen = useEditor((state) => state.toggleFloorplanOpen)
   const isMapViewOpen = useEditor((state) => state.isMapViewOpen)
   const toggleMapViewOpen = useEditor((state) => state.toggleMapViewOpen)
+  const phase = useEditor((state) => state.phase)
+  const setPhase = useEditor((state) => state.setPhase)
+
+  const isSolarPhase = phase === 'solar'
+  const toggleSolarPhase = () => {
+    setPhase(isSolarPhase ? 'site' : 'solar')
+  }
 
   const toggleCameraMode = () => {
     setCameraMode(cameraMode === 'perspective' ? 'orthographic' : 'perspective')
@@ -218,6 +225,21 @@ export function ViewToggles() {
           </span>
         </span>
       </ActionButton>
+      {/* Solar Design Phase */}
+      <ActionButton
+        className={cn(
+          isSolarPhase
+            ? 'bg-amber-500/20 text-amber-400'
+            : 'text-muted-foreground hover:bg-amber-500/10 hover:text-amber-400',
+        )}
+        label={`Solar Design: ${isSolarPhase ? 'Active' : 'Off'}`}
+        onClick={toggleSolarPhase}
+        size="icon"
+        variant="ghost"
+      >
+        <Sun className="h-5 w-5" />
+      </ActionButton>
+
       {/* Satellite Map View */}
       <ActionButton
         className={cn(

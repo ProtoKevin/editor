@@ -2,6 +2,7 @@ import dedent from 'dedent'
 import { z } from 'zod'
 import { BaseNode, nodeType, objectId } from '../base'
 import { CeilingNode } from './ceiling'
+import { FieldSegmentNode } from './field-segment'
 import { GuideNode } from './guide'
 import { RoofNode } from './roof'
 import { ScanNode } from './scan'
@@ -22,6 +23,7 @@ export const LevelNode = BaseNode.extend({
         RoofNode.shape.id,
         ScanNode.shape.id,
         GuideNode.shape.id,
+        FieldSegmentNode.shape.id,
       ]),
     )
     .default([]),
