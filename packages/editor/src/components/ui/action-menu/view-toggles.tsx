@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useViewer } from '@pascal-app/viewer'
-import { Diamond } from 'lucide-react'
+import { Diamond, Map } from 'lucide-react'
 import { cn } from '../../../lib/utils'
 import useEditor from '../../../store/use-editor'
 import { ActionButton } from './action-button'
@@ -61,6 +61,8 @@ export function ViewToggles() {
   const setShowGuides = useViewer((state) => state.setShowGuides)
   const isFloorplanOpen = useEditor((state) => state.isFloorplanOpen)
   const toggleFloorplanOpen = useEditor((state) => state.toggleFloorplanOpen)
+  const isMapViewOpen = useEditor((state) => state.isMapViewOpen)
+  const toggleMapViewOpen = useEditor((state) => state.toggleMapViewOpen)
 
   const toggleCameraMode = () => {
     setCameraMode(cameraMode === 'perspective' ? 'orthographic' : 'perspective')
@@ -215,6 +217,20 @@ export function ViewToggles() {
             2D
           </span>
         </span>
+      </ActionButton>
+      {/* Satellite Map View */}
+      <ActionButton
+        className={cn(
+          isMapViewOpen
+            ? 'bg-amber-500/20 text-amber-400'
+            : 'text-muted-foreground hover:bg-amber-500/10 hover:text-amber-400',
+        )}
+        label={`Satellite Map: ${isMapViewOpen ? 'Visible' : 'Hidden'}`}
+        onClick={toggleMapViewOpen}
+        size="icon"
+        variant="ghost"
+      >
+        <Map className="h-5 w-5" />
       </ActionButton>
     </div>
   )

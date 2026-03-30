@@ -37,6 +37,7 @@ import { ExportManager } from './export-manager'
 import { FloatingActionMenu } from './floating-action-menu'
 import { FloorplanPanel } from './floorplan-panel'
 import { Grid } from './grid'
+import { MapView } from '../map-view/map-view'
 import { PresetThumbnailGenerator } from './preset-thumbnail-generator'
 import { SelectionManager } from './selection-manager'
 import { SiteEdgeLabels } from './site-edge-labels'
@@ -335,6 +336,7 @@ export default function Editor({
   )
   const isPreviewMode = useEditor((s) => s.isPreviewMode)
   const isFloorplanOpen = useEditor((s) => s.isFloorplanOpen)
+  const isMapViewOpen = useEditor((s) => s.isMapViewOpen)
 
   useEffect(() => {
     initializeEditorRuntime()
@@ -439,6 +441,13 @@ export default function Editor({
                 sitePanelProps={sitePanelProps}
               />
             </SidebarProvider>
+
+            {/* Satellite map overlay */}
+            {isMapViewOpen && (
+              <div className="fixed inset-0 z-30">
+                <MapView />
+              </div>
+            )}
           </>
         )}
 

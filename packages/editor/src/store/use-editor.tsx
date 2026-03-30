@@ -90,6 +90,10 @@ type EditorState = {
   toggleFloorplanOpen: () => void
   isFloorplanHovered: boolean
   setFloorplanHovered: (hovered: boolean) => void
+  // Toggleable Mapbox satellite map view
+  isMapViewOpen: boolean
+  setMapViewOpen: (open: boolean) => void
+  toggleMapViewOpen: () => void
   // Development-only camera debug flag for inspecting underside geometry
   allowUndergroundCamera: boolean
   setAllowUndergroundCamera: (enabled: boolean) => void
@@ -345,6 +349,9 @@ const useEditor = create<EditorState>()(
       toggleFloorplanOpen: () => set((state) => ({ isFloorplanOpen: !state.isFloorplanOpen })),
       isFloorplanHovered: false,
       setFloorplanHovered: (hovered) => set({ isFloorplanHovered: hovered }),
+      isMapViewOpen: false,
+      setMapViewOpen: (open) => set({ isMapViewOpen: open }),
+      toggleMapViewOpen: () => set((state) => ({ isMapViewOpen: !state.isMapViewOpen })),
       allowUndergroundCamera: false,
       setAllowUndergroundCamera: (enabled) => set({ allowUndergroundCamera: enabled }),
     }),
